@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고객센터 문자 연결</title>
+    <style>
+        body { text-align: center; padding-top: 50px; font-family: sans-serif; line-height: 1.6; }
+        .fallback-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 30px;
+            background-color: #e11d48;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+    </style>
+    <script>
+        window.onload = function() {
+            var phoneNumber = "062-604-8000";
+            // 요청하신 문구 적용
+            var message = "고객님 말씀과 차량번호(지하철 객실 내부일 경우)를 보내주세요.";
+            
+            // 한글과 특수문자가 깨지지 않도록 인코딩 처리
+            var encodedMessage = encodeURIComponent(message);
+            
+            // 접속 즉시 문자 앱 연결 시도
+            window.location.href = "sms:" + phoneNumber + "?body=" + encodedMessage;
+        };
+    </script>
+</head>
+<body>
+
+    <h2>고객센터 문자 연결을 시도하고 있습니다...</h2>
+    <p>스마트폰 보안 설정으로 인해 자동으로 화면이 넘어가지 않는다면,<br>아래 버튼을 직접 눌러주세요.</p>
+    
+    <!-- 자동 연결 실패 대비 수동 버튼 (동일한 인코딩 문구 적용) -->
+    <a href="sms:062-604-8000?body=%EA%B3%A0%EA%B0%9D%EB%8B%98%20%EB%A7%90%EC%94%80%EA%B3%BC%20%EC%B0%A8%EB%9F%89%EB%B2%88%ED%98%B8(%EC%A7%80%ED%95%98%EC%B2%A0%20%EA%B0%9D%EC%8B%A4%20%EB%82%B4%EB%B6%80%EC%9D%BC%20%EA%B2%BD%EC%9A%B0)%EB%A5%BC%20%EB%B3%B4%EB%82%B4%EC%A3%BC%EC%85%B8%EC%9A%94." class="fallback-button">수동으로 문자 보내기</a>
+
+</body>
+</html>
